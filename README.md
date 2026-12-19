@@ -62,39 +62,42 @@ Configuration: `rules/mysql_custom_rules.xml`
 
 ## Experimental Results
 
-The thesis experiment evaluated 25 test cases per configuration, using
-five scenarios with five repetitions per scenario.
+The thesis experiment evaluated 25 test cases per configuration: five
+scenarios (S1–S5) with five repetitions each.
 
-Detection rate is measured across the five repetitions of S3, the
-only ground-truth attack scenario. Individual authentication-failure
-alerts do not count as brute-force detections.
+| Scenario | Failed logins per run | Ground truth | Purpose |
+| -------- | --------------------- | ------------ | ------- |
+| S1 | 1 | Non-attack | Single failed login |
+| S2 | 4 | Attack | Simulated unauthorized access, below the frequency threshold |
+| S3 | 5 within ≤ 60 s | Attack | Meets the correlation threshold |
+| S4 | 5 over > 60 s (≈ 64 s) | Attack | Exceeds the timeframe |
+| S5 | 5 within ≤ 60 s | Non-attack | Legitimate user mistyping credentials |
 
-False positive rate (FPR) is measured across 20 non-attack test cases
-per configuration.
-
-Only S2 and S4 produce failed logins; S1 and S5 contain successful logins
-only. The informative false-positive evidence therefore comes from 10 of the
-20 non-attack runs. See [limitations](docs/limitations.md).
+Ground truth is assigned from the purpose of each scenario, independent of
+alert output or rule parameters.
 
 | Metric | Baseline | Custom |
-|---|---:|---:|
-| Brute-force detection rate | 0% (0/5) | 100% (5/5) |
-| False positive rate | 0% (0/20) | 0% (0/20) |
-| Mean detection time | Not defined | 4.584 seconds |
+| ------ | -------- | ------ |
+| Detection rate | 0% (0/15) | 33.33% (5/15) |
+| False positive rate | 0% (0/10) | 50% (5/10) |
+| Mean detection time (from the 5th failure) | Not defined | 0.421 s |
 
-The custom configuration detected all five repetitions of the scenario
-defined as an attack. The baseline configuration did not generate a
-brute-force alert in those five repetitions, although it detected
-individual authentication failures.
+Detection time is measured from the fifth failed login in the MySQL log to the
+alert. Measured from the first failed login, the mean is 4.584 s (4.163 s of
+attempt duration plus 0.421 s detection time); this is reported as
+supplementary data only.
 
+If only S3 is counted as an attack, the custom configuration reaches a
+detection rate of 100% (5/5) and a false positive rate of 25% (5/20), because
+S5 still triggers rule 100201.
 
 ### Interpretation and Limitations
 
-These results apply only to the tested scenarios and laboratory conditions.
-
-In the original experiment, baseline and custom configurations were tested
-on different days and used different Wazuh log-format settings. This is a
-limitation when comparing the two results.
+- Results apply only to the tested scenarios, thresholds (frequency 5,
+  timeframe 60 s, not calibrated), and laboratory conditions.
+- Baseline and custom configurations were tested on different days and used
+  different log-format settings (mysql_log vs syslog).
+- The main evaluation used one source IP and Wazuh 4.12.0.
 
 See `results/comparison.md` and `docs/limitations.md` for further details.
 
