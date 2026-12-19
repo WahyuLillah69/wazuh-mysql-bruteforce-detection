@@ -5,8 +5,8 @@
 > This document preserves the initial experimental design and results
 > before the test scenarios and ground-truth classifications were revised.
 > The results presented here are historical and have been superseded by
-> the final evaluation documented in `README.md` and
-> `results/comparison.md`. They are not used as the final thesis results.
+> the final evaluation documented in [README.md](../README.md) and
+> [comparison.md](comparison.md). They are not used as the final thesis results.
 
 ![validate](https://github.com/WahyuLillah69/wazuh-mysql-bruteforce-detection/actions/workflows/validate.yml/badge.svg)
 
