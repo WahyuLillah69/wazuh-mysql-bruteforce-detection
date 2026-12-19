@@ -9,7 +9,7 @@ correlation rules.
 This project was developed as part of an academic research project and
 evaluated in a controlled virtual machine lab.
 
-In a controlled lab, the custom rule detected 5 of 5 simulated brute-force runs (mean detection time: 4.584 seconds) with no false positives across 20 non-attack runs. The built-in rules raised no brute-force alert in 5 attack runs, although individual authentication failures were detected.
+Under the final experimental design, 25 test cases were evaluated per configuration across five scenarios with five repetitions each. The custom mechanism generated brute-force alerts in 5 of 15 attack runs (Detection Rate: 33.33%) and produced false positives in 5 of 10 non-attack runs (False Positive Rate: 50%). The mean Detection Time was 0.421 seconds, measured from the fifth failed authentication event recorded in the MySQL error log to the Wazuh alert. The baseline configuration generated no brute-force alerts across 15 attack runs (Detection Rate: 0%) or 10 non-attack runs (False Positive Rate: 0%), although individual authentication failures were detected.
 
 > **Scope:** Authorized security testing in an isolated lab environment only.
 > This repository is a research prototype, not a production-ready security solution.
@@ -82,14 +82,15 @@ alert output or rule parameters.
 | False positive rate | 0% (0/10) | 50% (5/10) |
 | Mean detection time (from the 5th failure) | Not defined | 0.421 s |
 
-Detection time is measured from the fifth failed login in the MySQL log to the
-alert. Measured from the first failed login, the mean is 4.584 s (4.163 s of
+Detection time is measured from the fifth failed login recorded in the
+MySQL error log to the Wazuh alert. Measured from the first failed login, the mean is 4.584 s (4.163 s of
 attempt duration plus 0.421 s detection time); this is reported as
 supplementary data only.
 
-If only S3 is counted as an attack, the custom configuration reaches a
-detection rate of 100% (5/5) and a false positive rate of 25% (5/20), because
-S5 still triggers rule 100201.
+The initial analysis based on the earlier experimental design is preserved
+in [results/analisis-awal.md](results/analisis-awal.md) for historical
+reference. It has been superseded by the final experimental results
+reported above and is not used in the final thesis evaluation.
 
 ### Interpretation and Limitations
 
@@ -108,10 +109,8 @@ See `results/comparison.md` and `docs/limitations.md` for further details.
 - `attack-simulation/`: Authorized laboratory simulation procedures.
 - `lab-setup/`: Lab architecture and environment configuration.
 - `tests/`: Test scenarios and sample logs.
-- `results/`: Baseline results, custom results, and comparison.
+- `results/`: Baseline and custom evaluation results, comparison, charts, and initial analysis archive.
 - `docs/`: Detection logic, MITRE ATT&CK mapping, and limitations.
-- `scripts/`: Validation and logtest scripts.
-- `.github/workflows/`: CI workflow.
 - `scripts/`: Validation and logtest scripts.
 - `.github/workflows/`: CI workflow.
 
