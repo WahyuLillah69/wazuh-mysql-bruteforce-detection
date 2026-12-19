@@ -83,8 +83,10 @@ alert output or rule parameters.
 | Mean detection time (from the 5th failure) | Not defined | 0.421 s |
 
 Detection time is measured from the fifth failed login recorded in the
-MySQL error log to the Wazuh alert. Measured from the first failed login, the mean is 4.584 s (4.163 s of
-attempt duration plus 0.421 s detection time); this is reported as
+MySQL error log to the Wazuh alert. Measured from the first failed login,
+the mean is 4.584 s. This consists of an average interval of 4.163 s from
+the first to the fifth failed login, plus 0.421 s of detection time after
+the fifth failure. The first-failure-to-alert duration is reported as
 supplementary data only.
 
 The initial analysis based on the earlier experimental design is preserved
