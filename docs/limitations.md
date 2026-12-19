@@ -1,37 +1,38 @@
+
 # Limitations
 
-## Experimental design
-- All main tests used a single attacker source IP (192.168.56.20). Behavior
-  with multiple source IPs was checked only with `wazuh-logtest` and is not
-  part of the 25 main runs or the reported metrics.
-- `same_source_ip` separates source IPs but not the targeted MySQL account.
-- Five repetitions per scenario, with fixed delays between attempts
-  (about 1 s in S2 and S3, 16 s in S4).
-- S1 and S5 contain only successful logins and produce no failure events in
-  `error.log`, so they do not test discrimination. Only S2 and S4 (10 runs
-  per configuration) are informative for false positives; read the 0% FPR
-  with this in mind.
-- A 100% detection rate applies only to the defined ground truth (five
-  failures within 60 s from the same IP), not to other brute-force variants.
-- Mean detection time (4.584 s) is about 90.8% attack duration (4.163 s) and
-  9.2% Wazuh latency (0.421 s), so it depends on the roughly 1 s attempt interval.
+## Experimental Design
 
-## Comparison validity
-- Baseline (`mysql_log`) and custom (`syslog`) tests ran on different days
-  with different log-format settings, so the comparison is not fully controlled.
-- The baseline finding is limited to Wazuh 4.12.0 and rule file
-  `0295-mysql_rules.xml`. It does not claim Wazuh cannot detect brute force.
-- The JSON archive was enabled only during baseline testing. For the custom
-  configuration, event reception is supported indirectly (65 + 5 alerts = 70
-  failures in the MySQL log).
+- Each configuration was evaluated using 25 test cases: five scenarios with five repetitions each.
+- Ground truth was assigned based on the intended activity. S2, S3, and S4 represented simulated unauthorized access, while S1 and S5 represented legitimate user authentication mistakes.
+- The main evaluation used a single source IP address (`192.168.56.20`). Tests involving multiple source IP addresses were checked separately using `wazuh-logtest` and were not included in the 25 main test cases or reported metrics.
+- The custom correlation rule groups authentication failures using the source IP address. It does not distinguish between different MySQL accounts targeted from the same source IP.
+- The threshold of five failed authentication events within 60 seconds was fixed throughout the experiment. It was not calibrated or optimized through a systematic comparison of alternative thresholds.
+- The scenarios used predefined attempt intervals. S2 and S3 used approximately one-second intervals between attempts, while S4 used intervals of approximately 16 seconds to exceed the 60-second timeframe.
+- The mean Detection Time of 0.421 seconds was measured from the fifth failed authentication event to the Wazuh alert in the five custom S3 runs. The supplementary duration of 4.584 seconds, measured from the first failure, also includes the 4.163-second attempt duration.
+
+## Comparison Validity
+
+- The baseline configuration used `mysql_log`, while the custom configuration used `syslog` to collect the MySQL error log.
+- Baseline and custom tests were conducted on different days. Differences in log-format settings and test dates mean that the comparison was not fully controlled.
+- The baseline findings are limited to the tested Wazuh 4.12.0 environment and its installed MySQL rules, including `0295-mysql_rules.xml`. The results do not establish that Wazuh is generally unable to detect MySQL brute-force activity.
+- The reported metrics describe the specific scenarios, ground-truth classifications, and detection threshold used in this experiment. They should not be generalized to other attack patterns or environments without further testing.
 
 ## Scope
-- Wazuh 4.12.0, MySQL Community Server 8.4.11, VirtualBox lab.
-- Not evaluated: other versions, log formats, attack patterns, or load.
 
-## Future work
-- Re-run baseline and custom on the same day with identical log format.
-- Test distributed attacks (multiple source IPs), different target accounts,
-  and slower or faster attempt intervals.
-- Enable the JSON archive in all configurations.
-- Move rules into a version-controlled pipeline with automated tests.
+- Wazuh 4.12.0.
+- MySQL Community Server 8.4.11.
+- VirtualBox-based laboratory environment.
+- One main attacker source IP address.
+- Five predefined scenarios with five repetitions per scenario.
+
+The experiment did not evaluate other Wazuh or MySQL versions, different log formats, distributed attacks, different target-account combinations, or production workloads.
+
+## Future Work
+
+- Repeat baseline and custom testing on the same day using identical log-format settings.
+- Evaluate multiple frequency and timeframe combinations to investigate the effect of threshold selection.
+- Test distributed authentication attempts using multiple source IP addresses.
+- Evaluate detection behavior when attempts target different MySQL accounts.
+- Test different authentication-attempt intervals and additional attack patterns.
+- Ensure equivalent event-archive collection for both configurations to support more detailed alert-level comparisons.
