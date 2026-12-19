@@ -43,7 +43,7 @@ The lab consists of three virtual machines:
 The Wazuh Agent collects the configured MySQL log and forwards events
 to the Wazuh Manager for decoding and rule evaluation.
 
-See [lab setup notes](lab-setup/setup-notes.md) for environment details.
+See [lab setup notes](../lab-setup/setup-notes.md) for environment details.
 
 ## Detection Logic
 
@@ -82,7 +82,7 @@ per configuration.
 
 Only S2 and S4 produce failed logins; S1 and S5 contain successful logins
 only. The informative false-positive evidence therefore comes from 10 of the
-20 non-attack runs. See [limitations](docs/limitations.md).
+20 non-attack runs. See [limitations](../docs/limitations.md).
 
 | Metric | Baseline | Custom |
 |---|---:|---:|
@@ -158,11 +158,11 @@ To test rule `100201`, run `sudo /var/ossec/bin/wazuh-logtest` and submit all fi
 
 - T1110: Brute Force (Credential Access)
 
-See [docs/mitre-mapping.md](docs/mitre-mapping.md).
+See [docs/mitre-mapping.md](../docs/mitre-mapping.md).
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](../LICENSE).
 
 ## Disclaimer
 
