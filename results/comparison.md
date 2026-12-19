@@ -47,7 +47,7 @@ The mean Detection Time of the custom configuration was 0.421 seconds. It was me
 
 The measured Detection Time ranged from 0.235 to 0.570 seconds.
 
-The supplementary measurement from the first failed authentication event to the Wazuh alert was 4.584 seconds on average. This includes the duration of the five authentication attempts (4.163 seconds) and the Detection Time after the fifth failure (0.421 seconds).
+The supplementary measurement from the first failed authentication event to the Wazuh alert was 4.584 seconds on average. This consists of the average interval from the first to the fifth failed authentication event (4.163 seconds), plus the Detection Time after the fifth failure (0.421 seconds).
 
 | Run | First-failure-to-alert duration (seconds) |
 |---|---:|
