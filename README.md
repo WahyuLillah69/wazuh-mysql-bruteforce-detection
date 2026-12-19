@@ -106,7 +106,6 @@ See `results/comparison.md` and `docs/limitations.md` for further details.
 
 - `decoders/`: Custom Wazuh decoder.
 - `rules/`: Custom Wazuh rules.
-- `attack-simulation/`: Authorized laboratory simulation procedures.
 - `lab-setup/`: Lab architecture and environment configuration.
 - `tests/`: Test scenarios and sample logs.
 - `results/`: Baseline and custom evaluation results, comparison, charts, and initial analysis archive.
