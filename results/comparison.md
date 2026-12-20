@@ -71,3 +71,20 @@ The first-failure-to-alert duration is presented as supplementary information an
 - The frequency threshold of five failures within 60 seconds was fixed during the experiment and was not calibrated or optimized.
 
 See [limitations](../docs/limitations.md) for further discussion.
+
+## Relation to the Initial Analysis
+
+The initial analysis (preserved in [analisis-awal.md](analisis-awal.md)) differs
+from the final evaluation in two ways:
+
+1. **Ground truth.** The initial analysis counted only S3 as an attack and
+   treated S1, S2, S4, and S5 as non-attack. The final evaluation counts S2,
+   S3, and S4 as attack scenarios, based on the purpose of each simulation.
+2. **S1 and S5 data.** In the initial runs, S1 and S5 did not produce recorded
+   authentication-failure events. They were repeated on 14 November 2026 so
+   that their failures were logged and processed.
+
+If only S3 is counted as an attack in the final data, the custom configuration
+reaches a Detection Rate of 100% (5/5) and a False Positive Rate of 25% (5/20),
+because S5 still triggers rule 100201. The initial analysis reported 0/20
+false positives because S5 had not yet produced failed-login events.
